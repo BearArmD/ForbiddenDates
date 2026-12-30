@@ -11,8 +11,28 @@
 ## Why this exists
 
 The Windows Store calendar apps and the big cloud calendars want you signed in,
-activated, or online. ForbiddenDates doesn't. It is one Python file that runs on your
-PC, works offline, and doesn't care whether Windows is activated.
+activated, or online. ForbiddenDates doesn't. It runs on your PC, works offline, and
+doesn't care whether Windows is activated.
+
+## Download and install
+
+1. Go to the [latest release](https://github.com/BearArmD/ForbiddenDates/releases/latest)
+   and download the `ForbiddenDates_Setup` file.
+2. Double-click it, pick a folder, and click through to **Finish**.
+
+You don't need Python or an admin password.
+
+**Windows may warn you about an unknown publisher.** The installer isn't signed, because
+signing costs money every year and this tool is free. If you see "Windows protected your
+PC", click **More info**, then **Run anyway**. To check your download first, compare it with the
+SHA-256 on the release page:
+
+```powershell
+Get-FileHash .\ForbiddenDates_Setup_v0_8_6.exe
+```
+
+**To update**, close ForbiddenDates and run the newer Setup file. **To uninstall**, use
+Windows Settings, then Apps. Both leave your calendars and checkmarks alone.
 
 ## What it does
 
@@ -27,7 +47,9 @@ PC, works offline, and doesn't care whether Windows is activated.
 - **Holidays worked out for every year**, plus your own school breaks.
 - **Settings window** for all of it. You never need to edit code for a new semester.
 
-## Requirements
+## Run it from source instead
+
+Prefer the plain Python file? It does the same things.
 
 - **Windows 10 or 11** with **Python 3** installed. There is nothing to `pip install`.
 - To check for Python, open PowerShell and run `python --version`. If it shows a
@@ -38,10 +60,10 @@ built for.
 
 ## Use it
 
-1. Put `forbiddendates.pyw` in a folder of its own.
-2. Double-click it.
-3. Click the **Settings** paw, then **Add .ics**, and pick your calendar file.
-4. Check the preview. You can fix class names and colors there. Then click **Add**.
+1. Open ForbiddenDates. From source, put `forbiddendates.pyw` in a folder of its own and
+   double-click it.
+2. Click the **Settings** paw, then **Add .ics**, and pick your calendar file.
+3. Check the preview. You can fix class names and colors there. Then click **Add**.
 
 ### Getting your calendar out of Moodle
 
@@ -55,6 +77,8 @@ Click the **Settings** paw, then **New semester**. Your old calendars move to
 `calendars\_archive`, so nothing is deleted. Then add the new files.
 
 ### Launch it when Windows starts (optional)
+
+The installer has a checkbox for this. From source:
 
 1. Press `Win + R`, type `shell:startup`, and press Enter.
 2. Put a **shortcut** to `forbiddendates.pyw` in that folder.
@@ -74,12 +98,16 @@ Changes show right away and are saved.
 
 ## Where your data lives
 
-Everything stays in the same folder as the app:
+The installed app keeps everything in `%APPDATA%\ForbiddenDates`. From source, it stays in
+the same folder as `forbiddendates.pyw`:
 
 - `calendars\` holds your calendar files.
 - `forbiddendates_state.json` holds your checkmarks and settings, with a `.bak` copy.
 
-Nothing is sent anywhere. To back up or move the app, copy the whole folder.
+Nothing is sent anywhere. To back up your data, copy that folder.
+
+Moving from the Python file to the installed app? It offers to copy your old folder the
+first time it opens.
 
 ## Good to know
 
@@ -87,6 +115,21 @@ Nothing is sent anywhere. To back up or move the app, copy the whole folder.
   as due dates and start-working reminders. Other titles count as due dates.
 - A repeating event only shows its first date.
 - Times are converted to your PC's time zone.
+
+## Build the installer yourself
+
+On Windows, with Python and [Inno Setup 6](https://jrsoftware.org/isinfo.php):
+
+1. Run `installer\build_exe.bat`.
+2. Open `installer\ForbiddenDates.iss` in Inno Setup Compiler, then **Build → Compile**.
+3. The Setup file lands in `installer\Output`.
+
+## What's new in v0.8.6
+
+- A Windows installer, with a start-with-Windows checkbox
+- The window reopens where you left it, even after a shutdown
+- A new icon
+- Starts with a blank calendar and no classes built in
 
 ## What's new in v0.8
 
