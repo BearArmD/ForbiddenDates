@@ -1,0 +1,15 @@
+# personal: your calendars, checkmarks, settings and backups stay on your PC
+*.ics
+!sample.ics
+calendars/
+forbiddendates_state.json*
+Calendars+OG_versions/
+_backup*/
+_to_delete/
+
+# Python and build output
+__pycache__/
+*.pyc
+build/
+dist/
+Output/

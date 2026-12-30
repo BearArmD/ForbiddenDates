@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ForbiddenDates//EN
+BEGIN:VEVENT
+UID:demo-0@forbiddendates
+DTSTART;VALUE=DATE:20270115
+SUMMARY:DUE: DEMO - Click the Settings paw, then Add .ics
+END:VEVENT
+BEGIN:VEVENT
+UID:demo-1@forbiddendates
+DTSTART;VALUE=DATE:20270120
+SUMMARY:DUE: DEMO - Any calendar export (.ics) works
+END:VEVENT
+END:VCALENDAR
