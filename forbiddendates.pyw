@@ -30,7 +30,7 @@ from collections import defaultdict
 import tkinter as tk
 from tkinter import font as tkfont
 
-APP_VERSION = "0.8"
+APP_VERSION = "0.8.1"
 
 # ---- 1. LOCATE THE .ICS FILES -------------------------------------------------
 try:
@@ -176,8 +176,8 @@ def reload_data():
         if managed: CALS.append({"name":name,"path":path,"on":conf["on"],"raw":raw,"events":got,"breaks":off})
         if not conf["on"]: continue
         FILE_BREAKS.extend(off)
-        if got: events += got; used.append(name)
         if got and not has_reminders(got): bare += [e for e in got if e[0]=="DUE"]
+        if got: events += got; used.append(name)
         elif off: used.append(name)
         else: empty += 1
     mine = bool(events) or os.path.isdir(CAL_DIR)
